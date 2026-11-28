@@ -1,0 +1,20 @@
+{
+  "name": "Nightfall Lodge",
+  "tagline": "Sleep Under Stories",
+  "locationLabel": "Boutique forest homestay · Coorg, Karnataka",
+  "intro": "A little further from the noise, a little closer to nature. Nightfall Lodge is a place for slow mornings, firelit evenings, and stories that stay with you long after you leave.",
+  "contact": {"phone": "", "whatsapp": "", "email": "", "address": "Coorg, Karnataka, India", "coordinates": {"latitude": null, "longitude": null}, "hours": "Contact details coming soon"},
+  "assets": {"hero": "/media/hero.png", "heroVideoMp4": "", "heroVideoWebm": "", "heroPoster": "/media/hero.png", "lodgeModel": "", "mobileLodge": ""},
+  "navigation": [{"label":"Our story","href":"/about"},{"label":"The stays","href":"/stay"},{"label":"Gallery","href":"/gallery"},{"label":"Contact","href":"/contact"}],
+  "rooms": [
+    {"name":"The Treehouse","slug":"treehouse","category":"Treehouse","description":"A quiet hideaway tucked into the canopy.","guests":2,"bedType":"King bed","amenities":["Forest views","Private deck","Wi-Fi"],"price":null,"image":"/media/hero.png"},
+    {"name":"Lakeside Villa","slug":"lakeside-villa","category":"Villas","description":"Unhurried days and tranquil waterside views.","guests":4,"bedType":"Two king beds","amenities":["Water views","Private deck","Wi-Fi"],"price":null,"image":"/media/hero.png"},
+    {"name":"Forest Cabin","slug":"forest-cabin","category":"Cottages","description":"A snug retreat wrapped in the scent of the woods.","guests":2,"bedType":"Queen bed","amenities":["Forest views","Bonfire access","Wi-Fi"],"price":null,"image":"/media/hero.png"},
+    {"name":"Hilltop Dome","slug":"hilltop-dome","category":"Cottages","description":"A little closer to the stars, above the trees.","guests":2,"bedType":"King bed","amenities":["Hill views","Private deck","Wi-Fi"],"price":null,"image":"/media/hero.png"}
+  ],
+  "amenities":[{"name":"Wi-Fi","description":"Stay connected when you need to."},{"name":"Bonfire","description":"Gather around a glow after dark."},{"name":"Forest trails","description":"Wander a little further into the green."},{"name":"Breakfast","description":"Start slowly with a freshly made breakfast."},{"name":"Pool or hot tub","description":"Make time for a refreshing pause."},{"name":"Parking","description":"Easy space for your journey in."},{"name":"Pet friendly","description":"Bring your favourite four-legged companion."},{"name":"24×7 host","description":"A helping hand whenever you need one."}],
+  "reviews":[],
+  "gallery":[{"src":"/media/hero.png","caption":"A quiet cabin among the trees","category":"The lodge"}],
+  "social":[],
+  "note":"All imagery and descriptive property details are illustrative placeholders. Confirm amenities and replace contact information, photos, prices and reviews before publishing."
+}
