@@ -1,13 +1,8 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import {useEffect,useState} from 'react';
+import {usePathname} from 'next/navigation';
+import {motion,AnimatePresence} from 'framer-motion';
+import {useExperience} from './Experience';
 import property from '@/data/property.json';
-
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  return <header className="nav-wrap"><nav className="nav" aria-label="Main navigation">
-    <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label="Nightfall Lodge home"><span className="brand-mark"><span>✳</span></span><span className="brand-text">NIGHTFALL <small>LODGE &amp; HOMESTAY</small></span></Link>
-    <div className="nav-links">{property.navigation.slice(0,3).map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div>
-    <div className="nav-right"><Link href="/contact" className="nav-book">PLAN YOUR STAY <span>↗</span></Link><button className="menu-button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}><span>{open ? 'CLOSE' : 'MENU'}</span><i>{open ? '×' : '☰'}</i></button></div>
-  </nav>{open && <div className="mobile-menu" id="mobile-menu">{property.navigation.map((item, i) => <Link onClick={() => setOpen(false)} href={item.href} key={item.href}><small>0{i+1}</small>{item.label}<span>↗</span></Link>)}</div>}</header>
-}
+export default function Navbar(){const [open,setOpen]=useState(false);const [hidden,setHidden]=useState(false);const [scrolled,setScrolled]=useState(false);const [preview,setPreview]=useState(0);const {lenis}=useExperience();const path=usePathname();useEffect(()=>{setOpen(false)},[path]);useEffect(()=>{if(open)lenis?.stop();else lenis?.start();return()=>{lenis?.start()}},[open,lenis]);useEffect(()=>{let last=0;const scroll=()=>{const y=window.scrollY;setScrolled(y>80);setHidden(y>160&&y>last+2);last=y};window.addEventListener('scroll',scroll,{passive:true});return()=>window.removeEventListener('scroll',scroll)},[]);useEffect(()=>{const esc=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',esc);return()=>window.removeEventListener('keydown',esc)},[]);return <header className={`nav-wrap ${scrolled?'nav-scrolled':''} ${hidden&&!open?'nav-hidden':''} ${open?'nav-open':''}`}><nav className="nav" aria-label="Main navigation"><Link href="/" className="brand" onClick={()=>setOpen(false)} aria-label="Nightfall Lodge home"><span className="brand-mark"><span>✳</span></span><span className="brand-text">NIGHTFALL <small>LODGE &amp; HOMESTAY</small></span></Link><div className="nav-links">{property.navigation.slice(0,3).map(item=><Link key={item.href} href={item.href}>{item.label}</Link>)}</div><div className="nav-right"><Link href="/contact" className="nav-book">PLAN YOUR STAY <span>↗</span></Link><button className="menu-button" aria-expanded={open} aria-controls="site-menu" onClick={()=>setOpen(!open)}><span>{open?'CLOSE':'MENU'}</span><i>{open?'×':'☰'}</i></button></div></nav><AnimatePresence>{open&&<motion.div id="site-menu" className="full-menu" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.35}}><div className="menu-list">{property.navigation.map((item,i)=><motion.div key={item.href} initial={{y:35,opacity:0}} animate={{y:0,opacity:1}} transition={{delay:i*.08,duration:.5}}><Link href={item.href} onMouseEnter={()=>setPreview(i)} onFocus={()=>setPreview(i)} onClick={()=>setOpen(false)}><small>0{i+1}</small>{item.label}<span>↗</span></Link></motion.div>)}</div><div className="menu-preview" style={{backgroundImage:`url('${property.gallery[preview+1].src}')`}}><span>DISCOVER NIGHTFALL</span></div></motion.div>}</AnimatePresence></header>}

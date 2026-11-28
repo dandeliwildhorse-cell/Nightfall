@@ -1,0 +1,2 @@
+'use client';import {useEffect,useState} from 'react';
+export default function MotionToggle(){const [paused,setPaused]=useState(false);useEffect(()=>setPaused(localStorage.getItem('nightfall-pause-motion')==='true'),[]);return <button className="motion-toggle" onClick={()=>{const v=!paused;setPaused(v);localStorage.setItem('nightfall-pause-motion',String(v));window.dispatchEvent(new Event('nightfall-motion'))}} aria-pressed={paused}>{paused?'RESUME MOTION':'PAUSE MOTION'}</button>}
