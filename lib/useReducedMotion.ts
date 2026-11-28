@@ -1,0 +1,3 @@
+'use client';
+import {useEffect,useState} from 'react';
+export default function useReducedMotion(){const [reduced,setReduced]=useState(true);useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const update=()=>{const paused=m.matches || localStorage.getItem('nightfall-pause-motion')==='true';setReduced(paused);document.documentElement.dataset.motion=paused?'paused':'playing'};update();m.addEventListener('change',update);window.addEventListener('nightfall-motion',update);return()=>{m.removeEventListener('change',update);window.removeEventListener('nightfall-motion',update)}},[]);return reduced}
