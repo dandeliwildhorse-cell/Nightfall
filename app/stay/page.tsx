@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import property from '@/data/property.json';
+export const metadata:Metadata={title:'The Stays'};
+export default function Stay(){return <section className="inner-page"><span className="eyebrow">02 / THE STAYS</span><h1>Find your<br/><em>kind of quiet.</em></h1><p className="inner-lead">Four imagined hideaways, each with its own way of bringing you closer to nature.</p><div className="room-list">{property.rooms.map((room,i)=><Link className="room-row" href={`/stay/${room.slug}`} key={room.slug}><div className="room-image" style={{backgroundImage:`url('${room.image}')`}}/><div><span className="eyebrow">0{i+1} / {room.category}</span><h2>{room.name}</h2><p>{room.description}</p><span className="room-meta">UP TO {room.guests} GUESTS &nbsp; / &nbsp; {room.bedType.toUpperCase()}</span></div><span className="room-arrow">↗</span></Link>)}</div><p className="placeholder-note">Stay details and imagery are illustrative placeholders, pending confirmation.</p></section>}
